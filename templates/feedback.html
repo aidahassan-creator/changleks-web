@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maklum Balas - Changleks</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/feedback.css') }}">
+</head>
+
+<body>
+
+<div class="feedback-page">
+
+{% if not show_success and not show_thanks %}
+
+    <header class="feedback-header">
+        <a href="{{ url_for('dashboard') }}" class="back-arrow">←</a>
+        <div>
+            <h1>Maklum Balas Pengguna</h1>
+            <p>SUARA ANDA, WARISAN KITA</p>
+        </div>
+        <span class="header-decoration">✦</span>
+    </header>
+
+    <div class="feedback-intro">
+        <span>💬</span>
+        <div>
+            <h2>Kami ingin mendengar daripada anda!</h2>
+            <p>Kongsikan pengalaman dan cadangan anda untuk membantu kami menambah baik Changleks.</p>
+        </div>
+    </div>
+
+    <form action="{{ url_for('feedback') }}" method="POST">
+
+        <!-- NAMA -->
+        <section class="feedback-card name-card">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <div>
+                    <h3>Nama Pengguna</h3>
+                    <p>Maklumkan nama anda kepada kami.</p>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <span>♙</span>
+                <input type="text" id="name" name="name"
+                       placeholder="Masukkan nama anda" required>
+            </div>
+        </section>
+
+        <!-- PENILAIAN -->
+        <section class="feedback-card rating-card">
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <div>
+                    <h3>Penilaian Pengalaman</h3>
+                    <p>Bagaimanakah pengalaman anda menggunakan Changleks?</p>
+                </div>
+            </div>
+
+            <div class="rating-options">
+                <label class="rating-item">
+                    <input type="radio" name="rating" value="1" required>
+                    <span class="star">★</span>
+                    <small>Sangat Tidak Memuaskan</small>
+                </label>
+
+                <label class="rating-item">
+                    <input type="radio" name="rating" value="2">
+                    <span class="star">★</span>
+                    <small>Tidak Memuaskan</small>
+                </label>
+
+                <label class="rating-item">
+                    <input type="radio" name="rating" value="3">
+                    <span class="star">★</span>
+                    <small>Sederhana</small>
+                </label>
+
+                <label class="rating-item">
+                    <input type="radio" name="rating" value="4">
+                    <span class="star">★</span>
+                    <small>Memuaskan</small>
+                </label>
+
+                <label class="rating-item">
+                    <input type="radio" name="rating" value="5">
+                    <span class="star">★</span>
+                    <small>Sangat Memuaskan</small>
+                </label>
+            </div>
+        </section>
+
+        <!-- KATEGORI -->
+        <section class="feedback-card category-card">
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <div>
+                    <h3>Jenis Maklum Balas</h3>
+                    <p>Pilih kategori yang berkaitan. Anda boleh memilih lebih daripada satu.</p>
+                </div>
+            </div>
+
+            <div class="category-options">
+
+                <label class="category-item">
+                    <input type="checkbox" name="category"
+                           value="Cadangan Penambahbaikan">
+                    <span>💡</span>
+                    <small>Cadangan Penambahbaikan</small>
+                </label>
+
+                <label class="category-item">
+                    <input type="checkbox" name="category"
+                           value="Laporan Masalah">
+                    <span>🐞</span>
+                    <small>Laporan Masalah</small>
+                </label>
+
+                <label class="category-item">
+                    <input type="checkbox" name="category"
+                           value="Kepuasan Pengguna">
+                    <span>❤️</span>
+                    <small>Kepuasan Pengguna</small>
+                </label>
+
+                <label class="category-item">
+                    <input type="checkbox" name="category"
+                           value="Lain-lain">
+                    <span>▤</span>
+                    <small>Lain-lain</small>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- KOMEN -->
+        <section class="feedback-card comment-card">
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <div>
+                    <h3>Komen atau Cadangan</h3>
+                    <p>Kongsikan pandangan atau masalah yang anda alami.</p>
+                </div>
+            </div>
+
+            <textarea id="message" name="message"
+                      maxlength="500" rows="6"
+                      placeholder="Tulis maklum balas anda di sini..."
+                      required></textarea>
+
+            <div class="character-count">
+                <span id="charCount">0</span> / 500 aksara
+            </div>
+        </section>
+
+        <div class="submit-section">
+            <button type="submit" class="submit-btn">
+                Hantar Maklum Balas <span>➜</span>
+            </button>
+            <p>Terima kasih kerana membantu Changleks berkembang.</p>
+        </div>
+
+    </form>
+
+{% elif show_success %}
+
+    <section class="success-page">
+
+        <header class="feedback-header">
+            <a href="{{ url_for('dashboard') }}" class="back-arrow">←</a>
+            <div>
+                <h1>Mesej Pengesahan</h1>
+                <p>CHANGLEKS • TERIMA KASIH</p>
+            </div>
+        </header>
+
+        <main class="success-card">
+            <div class="success-icon">✓</div>
+            <h2>Maklum Balas Berjaya Dihantar!</h2>
+            <p>
+                Terima kasih kerana meluangkan masa untuk berkongsi
+                pandangan anda. Maklum balas anda membantu kami
+                menambah baik Changleks dan memelihara warisan
+                dialek Changlun.
+            </p>
+
+            <a href="{{ url_for('feedback', page='thanks') }}"
+               class="success-back-btn">Kembali</a>
+        </main>
+
+    </section>
+
+{% endif %}
+
+{% if show_thanks %}
+
+    <section class="thankyou-page">
+        <div class="thankyou-card">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Logo Changleks" class="thankyou-logo">
+
+            <p>
+                Setiap kata menyimpan cerita,<br>
+                setiap makna menghidupkan warisan.<br><br>
+                Terima kasih kerana menjadi sebahagian daripadanya.
+            </p>
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="success-back-btn">
+            <span class="home-icon">⌂</span> Kembali ke Utama
+        </a>
+    </section>
+
+{% endif %}
+
+</div>
+
+<script>
+    const message = document.getElementById("message");
+    const charCount = document.getElementById("charCount");
+
+    if (message && charCount) {
+        message.addEventListener("input", function () {
+            charCount.textContent = message.value.length;
+        });
+    }
+</script>
+
+</body>
+</html>

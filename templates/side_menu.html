@@ -1,0 +1,76 @@
+
+<!-- SIDE MENU OVERLAY -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- SIDE MENU -->
+<aside class="side-menu" id="sideMenu">
+
+    <!-- HEADER -->
+    <div class="side-menu-header">
+
+        <button class="close-menu"
+                id="closeMenu"
+                aria-label="Tutup menu">
+            ←
+        </button>
+
+        <div class="menu-logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+     alt="Logo Changleks"
+     class="book-icon">
+            
+            <p>Kamus Bahasa Changlun</p>
+        </div>
+
+    </div>
+
+   
+<!-- MENU NAVIGATION -->
+<nav class="side-menu-links">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="side-link active">
+        <span class="side-icon">🏠</span>
+        <span>Utama</span>
+    </a>
+
+    <a href="{{ url_for('search_word') }}"
+       class="side-link">
+        <span class="side-icon">🔍</span>
+        <span>Carian Kata</span>
+    </a>
+
+    <a href="{{ url_for('latest_words') }}"
+       class="side-link">
+        <span class="side-icon">🕒</span>
+        <span>Terkini</span>
+    </a>
+
+    <a href="{{ url_for('about') }}"
+       class="side-link">
+        <span class="side-icon">ℹ️</span>
+        <span>Tentang Changleks</span>
+    </a>
+
+    <a href="{{ url_for('guide') }}"
+       class="side-link">
+        <span class="side-icon">📖</span>
+        <span>Panduan Pengguna</span>
+    </a>
+
+    <a href="{{ url_for('feedback') }}"
+       class="side-link">
+        <span class="side-icon">💬</span>
+        <span>Maklum Balas</span>
+    </a>
+
+</nav>
+
+
+    <!-- FOOTER -->
+    <div class="side-menu-footer">
+        Bahasa Tempatan,<br>
+        Makna Bersama.
+    </div>
+
+</aside>

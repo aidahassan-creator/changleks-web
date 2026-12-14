@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Perkataan Terkini - Changleks</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/latest.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/side_menu.css') }}">
+</head>
+
+<body>
+
+    {% include 'side_menu.html' %}
+
+    <main class="latest-container">
+
+        <!-- HEADER -->
+        <header class="latest-header">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="back-home"
+               aria-label="Kembali ke halaman utama">
+                ←
+            </a>
+
+            <div class="header-title">
+                <h1>Sejarah Perkataan</h1>
+                <p>JEJAK KATA • WARISAN DIALEK CHANGLUN</p>
+            </div>
+
+            <span class="header-decoration">✦</span>
+
+        </header>
+
+        <!-- PENGENALAN -->
+        <section class="latest-intro">
+            <div class="intro-icon">🕒</div>
+
+            <div>
+                <h2>Perkataan yang Pernah Anda Lihat</h2>
+                <p>
+                    Terokai semula perkataan yang telah anda kunjungi
+                    dan pelajari maknanya.
+                </p>
+            </div>
+        </section>
+
+        <!-- SENARAI PERKATAAN -->
+        <section class="latest-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Sejarah Carian Anda</h2>
+                    <p>Senarai perkataan berdasarkan sejarah tontonan anda.</p>
+                </div>
+                <span class="history-icon">📖</span>
+            </div>
+
+            {% if latest_words %}
+
+                <div class="latest-list">
+
+                    {% for item in latest_words %}
+
+                        <a href="{{ url_for('word_detail', word_id=item.word_id) }}"
+                           class="latest-item">
+
+                            <div class="word-image">
+
+                                {% if item.image_path %}
+
+                                    <img src="{{ url_for('static', filename=item.image_path) }}"
+                                         alt="{{ item.word }}">
+
+                                {% else %}
+
+                                    <span>📖</span>
+
+                                {% endif %}
+
+                            </div>
+
+                            <div class="word-info">
+
+                                <span class="word-label">DIALEK CHANGLUN</span>
+
+                                <h3>{{ item.word }}</h3>
+
+                                <p>{{ item.meaning_1 }}</p>
+
+                            </div>
+
+                            <span class="view-arrow">›</span>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+                    <div class="empty-icon">📚</div>
+                    <h3>Belum Ada Sejarah Perkataan</h3>
+                    <p>
+                        Anda belum melihat sebarang perkataan.
+                        Mulakan carian untuk membina sejarah perkataan anda.
+                    </p>
+
+                    <a href="{{ url_for('search_word') }}"
+                       class="search-button">
+                        Mula Mencari Kata <span>➜</span>
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/side_menu.js') }}"></script>
+
+</body>
+</html>

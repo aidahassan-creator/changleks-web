@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Changleks | Kamus Loghat Changlun</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/design.css') }}">
+</head>
+
+<body>
+<!-- MESEJ SISTEM -->
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="system-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+    <main class="cover-page">
+
+        <section class="cover-content">
+
+            <div class="brand-section">
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Logo Changleks"
+                     class="brand-logo">
+
+                <p class="brand-subtitle">
+                    Kamus Loghat Changlun
+                </p>
+            </div>
+
+            <div class="tagline">
+                <p>Loghat Tempatan,</p>
+                <p>Makna Bersama.</p>
+            </div>
+
+            <div class="word-comparison">
+
+                <div class="word-card changlun-word">
+                    <span>Loghat Changlun</span>
+                    <strong>Coklat</strong>
+                </div>
+
+                <div class="comparison-arrow">
+                    <span>→</span>
+                </div>
+
+                <div class="word-card standard-word">
+                    <span>Bahasa Melayu Standard</span>
+                    <strong>Gula-Gula</strong>
+                </div>
+
+            </div>
+
+            <div class="explore-section">
+
+                <a href="/login" class="explore-button">
+                    <span>Mula Terokai</span>
+                    <span class="button-arrow">→</span>
+                </a>
+
+                <div class="page-indicators">
+                    <span class="indicator"></span>
+                    <span class="indicator active"></span>
+                    <span class="indicator"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* =========================================
+   HALAMAN LOG KELUAR - CHANGLEKS
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    background-color: #f8efe0;
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container utama */
+.logout-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+}
+
+/* Kad penghargaan */
+.logout-card {
+    width: 100%;
+    max-width: 450px;
+
+    min-height: 480px;
+
+    background-color: rgba(248, 231, 208, 0.95);
+
+    border-radius: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 30px;
+
+    box-shadow: 0 8px 25px rgba(80, 50, 20, 0.10);
+}
+
+/* Logo */
+.logo {
+    width: 150px;
+    max-width: 80%;
+    height: auto;
+
+    object-fit: contain;
+
+    margin-bottom: 10px;
+}
+
+/* Tajuk */
+.logout-card h1 {
+    font-size: 28px;
+    font-weight: bold;
+
+    color: #176b57;
+
+    margin-bottom: 25px;
+}
+
+/* Mesej */
+.logout-card p {
+    font-size: 17px;
+    line-height: 1.8;
+
+    color: #355b50;
+
+    margin-bottom: 40px;
+}
+
+/* Butang Kembali */
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 220px;
+
+    padding: 15px 25px;
+
+    background-color: #326c35;
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    border-radius: 12px;
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.20);
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #24552a;
+    transform: translateY(-2px);
+}
+
+/* Ikon rumah */
+.home-icon {
+    font-size: 25px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .logout-page {
+        padding: 20px;
+    }
+
+    .logout-card {
+        min-height: 450px;
+        padding: 35px 25px;
+    }
+
+    .logo {
+        width: 130px;
+    }
+
+    .logout-card h1 {
+        font-size: 25px;
+    }
+
+    .logout-card p {
+        font-size: 16px;
+    }
+
+    .back-button {
+        width: 200px;
+    }
+}
+
+/* Tajuk nama kamus */
+.logout-card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #176b57;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ word_data.word }} - Lihat Makna Penuh</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #16261f;
+      background-color: #f6edd9 !important;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(246, 237, 217, 0.88) 0%,
+          rgba(246, 237, 217, 0.72) 18%,
+          rgba(235, 221, 192, 0.80) 100%
+        ),
+        url("{{ url_for('static', filename='images/bg-changleks.jpg') }}") !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+    }
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 18px 60px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #143628 0%, #235741 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      border-radius: 22px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(18, 45, 33, 0.22);
+    }
+    .brand-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff !important;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #f7df9c !important;
+      margin-top: 2px;
+    }
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .nav-btn {
+      background-color: rgba(255, 251, 242, 0.16) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(247, 223, 156, 0.65);
+      text-decoration: none !important;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .nav-btn:hover {
+      background-color: #ffffff !important;
+      color: #143628 !important;
+    }
+    .logout-btn {
+      background-color: #f7df9c !important;
+      color: #143628 !important;
+      text-decoration: none !important;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid #d4a838;
+      font-size: 0.9rem;
+    }
+    .logout-btn:hover {
+      background-color: #e5c366 !important;
+    }
+    .main-card {
+      background-color: rgba(255, 251, 242, 0.95) !important;
+      backdrop-filter: blur(6px);
+      border: 1.5px solid #dcc79c !important;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(20, 54, 40, 0.16);
+    }
+    .word-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #e1cda4;
+    }
+    .word-header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #143628;
+    }
+    .word-tag {
+      background-color: #e4f0ea;
+      color: #143628;
+      border: 1px solid #b3d0c0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    /* Versi 2: Kad Audio Hijau Gelap + Corak Songket Halus + Butang Custom */
+    .word-audio-banner {
+      position: relative;
+      overflow: hidden;
+      background-color: #123326 !important;
+      background-image:
+        radial-gradient(circle at 14% 22%, rgba(247, 223, 156, 0.11) 0, rgba(247, 223, 156, 0.11) 2px, transparent 2px),
+        radial-gradient(circle at 86% 78%, rgba(247, 223, 156, 0.10) 0, rgba(247, 223, 156, 0.10) 2px, transparent 2px),
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 168, 56, 0.055) 0px,
+          rgba(212, 168, 56, 0.055) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(212, 168, 56, 0.055) 0px,
+          rgba(212, 168, 56, 0.055) 1px,
+          transparent 1px,
+          transparent 14px
+        ),
+        linear-gradient(135deg, #174332 0%, #0d261c 100%) !important;
+      background-size: 28px 28px, 28px 28px, 20px 20px, 20px 20px, 100% 100% !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838;
+      border-radius: 22px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 28px rgba(13, 38, 28, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .word-audio-banner.is-playing {
+      border-color: #f7df9c;
+      box-shadow: 0 0 0 3px rgba(247, 223, 156, 0.28), 0 16px 32px rgba(13, 38, 28, 0.34);
+    }
+    .word-audio-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .word-audio-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .word-audio-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+    .playing-pill {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background-color: rgba(247, 223, 156, 0.2);
+      color: #f7df9c;
+      border: 1px solid rgba(247, 223, 156, 0.65);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .word-audio-banner.is-playing .playing-pill {
+      display: inline-block;
+    }
+    .audio-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .replay-mini-btn {
+      background-color: rgba(255, 251, 242, 0.14);
+      color: #f7df9c;
+      border: 1px solid rgba(247, 223, 156, 0.6);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .replay-mini-btn:hover {
+      background-color: #f7df9c;
+      color: #143628;
+    }
+    .audio-file-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      background-color: #f7df9c;
+      color: #143628;
+      padding: 4px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Bar Kawalan Audio Custom */
+    .custom-player-deck {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: rgba(255, 251, 242, 0.1);
+      border: 1px solid rgba(247, 223, 156, 0.35);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    .play-circle-btn {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid #fff3cc;
+      background: linear-gradient(145deg, #f9e4a8 0%, #d4a838 100%);
+      color: #123326;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .play-circle-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 8px 20px rgba(247, 223, 156, 0.35);
+    }
+    .play-circle-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Gelombang Equalizer Halus */
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+    .wave-bar {
+      width: 3px;
+      height: 7px;
+      border-radius: 999px;
+      background-color: rgba(247, 223, 156, 0.55);
+      transition: height 0.2s ease, background-color 0.2s ease;
+    }
+    .word-audio-banner.is-playing .wave-bar {
+      background-color: #f7df9c;
+      animation: songketWave 0.75s ease-in-out infinite;
+    }
+    .word-audio-banner.is-playing .wave-bar:nth-child(2) { animation-delay: 0.12s; }
+    .word-audio-banner.is-playing .wave-bar:nth-child(3) { animation-delay: 0.24s; }
+    .word-audio-banner.is-playing .wave-bar:nth-child(4) { animation-delay: 0.36s; }
+
+    @keyframes songketWave {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+
+    .scrubber-wrap {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #f7df9c var(--progress, 0%),
+        rgba(255, 251, 242, 0.22) var(--progress, 0%)
+      );
+      outline: none;
+      cursor: pointer;
+    }
+    .audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f7df9c;
+      border: 2px solid #123326;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    .audio-slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #f7df9c;
+      border: 2px solid #123326;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+    .time-readout {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #f7df9c;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .audio-bottom-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .audio-hint {
+      font-size: 0.78rem;
+      color: #e8f3ed;
+      font-weight: 600;
+    }
+    .audio-shortcut-note {
+      font-size: 0.73rem;
+      color: #f7df9c;
+      opacity: 0.9;
+    }
+
+    /* Kad Makna 01 dan Makna 02 Bersebelahan & Tinggi Seragam */
+    .side-by-side-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 22px !important;
+      align-items: stretch !important;
+    }
+    .elevated-meaning-card {
+      height: 100%;
+      border-radius: 24px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .elevated-meaning-card:hover {
+      transform: translateY(-4px);
+    }
+    .card-makna-1 {
+      background: linear-gradient(155deg, #1b4d39 0%, #103023 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      box-shadow: 0 16px 32px rgba(16, 48, 35, 0.26) !important;
+    }
+    .card-makna-2 {
+      background: linear-gradient(155deg, #fbf0d5 0%, #f1dfb4 100%) !important;
+      color: #16261f !important;
+      border: 2px solid #c9a248 !important;
+      box-shadow: 0 16px 32px rgba(120, 88, 25, 0.18) !important;
+    }
+    .badge-m1 {
+      display: inline-block;
+      width: fit-content;
+      background-color: rgba(247, 223, 156, 0.22);
+      color: #f7df9c;
+      border: 1px solid rgba(247, 223, 156, 0.55);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+    .badge-m2 {
+      display: inline-block;
+      width: fit-content;
+      background-color: #1b4d39;
+      color: #f7df9c;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+    }
+    .meaning-title-txt {
+      margin: 0;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .card-photo-frame {
+      width: 100% !important;
+      max-width: 240px !important;
+      height: 150px !important;
+      margin: 0 auto !important;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #d4a838;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      background-color: #ffffff;
+    }
+    .card-photo-frame img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .quote-inset {
+      min-height: 76px;
+      background-color: rgba(255, 252, 245, 0.95) !important;
+      color: #16261f !important;
+      border-radius: 16px;
+      padding: 12px 14px;
+      border-left: 4px solid #d4a838;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: auto;
+    }
+    .quote-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #1b4d39;
+      margin-bottom: 4px;
+    }
+    .quote-body {
+      font-size: 0.94rem;
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    @media (max-width: 820px) {
+      .side-by-side-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .meaning-title-txt,
+      .quote-inset {
+        min-height: auto;
+      }
+    }
+    /* BUTANG KEGEMARAN CHANGLEKS */
+.favourite-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.favourite-heart {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #1b4d39;
+    color: #ff3045; 
+
+    border: 2px solid #d4a838;
+    border-radius: 50%;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: 0.25s ease;
+}
+
+.favourite-heart:hover {
+    background: #f7df9c;
+    color: #1b4d39;
+    transform: scale(1.1);
+}
+
+.favourite-heart:active {
+    transform: scale(0.95);
+}
+
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div>
+        <div class="brand-main">Lihat Makna Penuh</div>
+        <div class="brand-sub">Warisan Loghat Utara • Dialek Changlun</div>
+      </div>
+      <nav class="nav-group" aria-label="Navigasi Makna Penuh">
+        <a href="{{ url_for('search_word', q=word_data.word) }}" class="nav-btn">← Hasil Carian</a>
+        <a href="{{ url_for('dashboard') }}" class="nav-btn">Utama</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Log Keluar</a>
+      </nav>
+    </header>
+
+    <main class="main-card">
+      <div class="word-header">
+        <h1>{{ word_data.word }}</h1>
+        <span class="word-tag">Dialek Changlun • Makna 01 & Makna 02</span>
+      </div>
+
+  <!-- BUTANG KEGEMARAN - ANNUR -->
+<form action="{{ url_for('add_favourite', word_id=word_data.word_id) }}"
+      method="POST"
+      class="favourite-form">
+
+    <button type="submit"
+            class="favourite-heart"
+            aria-label="Simpan Kegemaran"
+            title="Simpan Kegemaran">
+        ♥
+    </button>
+</form>
+
+</form>
+
+      {% if word_data.audio_path %}
+        <section class="word-audio-banner" id="word-audio-banner" aria-label="Audio Sebutan Perkataan">
+          <div class="word-audio-top">
+            <div class="word-audio-title-wrap">
+              <span class="word-audio-title">🔊 Dengar Sebutan “{{ word_data.word }}”</span>
+              <span class="playing-pill">Sedang Dimainkan</span>
+            </div>
+            <div class="audio-controls-right">
+              <button type="button" class="replay-mini-btn" id="replay-audio-btn" title="Ulang main dari awal">
+                ↻ Ulang
+              </button>
+              <span class="audio-file-badge">{{ word_data.audio_path.split('/')[-1] }}</span>
+            </div>
+          </div>
+
+          <audio id="word-audio-player" preload="metadata" hidden>
+            <source src="{{ url_for('static', filename=word_data.audio_path) }}" type="audio/mpeg" />
+          </audio>
+
+          <div class="custom-player-deck">
+            <button
+              type="button"
+              class="play-circle-btn"
+              id="play-toggle-btn"
+              aria-label="Main atau jeda audio sebutan"
+              title="Main / Jeda"
+            >
+              <span id="play-icon">▶</span>
+            </button>
+
+            <div class="wave-bars" aria-hidden="true">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+
+            <div class="scrubber-wrap">
+              <input
+                type="range"
+                id="audio-slider"
+                class="audio-slider"
+                min="0"
+                max="100"
+                step="0.1"
+                value="0"
+                aria-label="Kemajuan rakaman audio"
+              />
+            </div>
+
+            <div class="time-readout" id="audio-time-readout">0:00 / 0:00</div>
+          </div>
+
+          <div class="audio-bottom-row">
+            <div class="audio-hint" id="word-audio-status">Tekan butang emas untuk dengar sebutan dialek bagi perkataan ini.</div>
+            <div class="audio-shortcut-note">Pintasan: tekan <strong>R</strong> untuk ulang</div>
+          </div>
+        </section>
+      {% endif %}
+
+      <div class="side-by-side-grid">
+        <section class="elevated-meaning-card card-makna-1">
+          <span class="badge-m1">MAKNA 01</span>
+          <h2 class="meaning-title-txt">{{ word_data.meaning_1 }}</h2>
+
+          {% if word_data.image_path %}
+            <div class="card-photo-frame">
+              <img
+                src="{{ url_for('static', filename=word_data.image_path) }}"
+                alt="{{ word_data.word }} - Makna 01"
+              />
+            </div>
+          {% endif %}
+
+          <div class="quote-inset">
+            <span class="quote-label">Contoh Ayat (Makna 01)</span>
+            <div class="quote-body">“{{ word_data.example_1 }}”</div>
+          </div>
+        </section>
+
+        <section class="elevated-meaning-card card-makna-2">
+          <span class="badge-m2">MAKNA 02</span>
+          <h2 class="meaning-title-txt">{{ word_data.meaning_2 }}</h2>
+
+          {% if word_data.image_path_2 %}
+            <div class="card-photo-frame">
+              <img
+                src="{{ url_for('static', filename=word_data.image_path_2) }}"
+                alt="{{ word_data.word }} - Makna 02"
+              />
+            </div>
+          {% endif %}
+
+          <div class="quote-inset">
+            <span class="quote-label">Contoh Ayat (Makna 02)</span>
+            <div class="quote-body">“{{ word_data.example_2 }}”</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var banner = document.getElementById("word-audio-banner");
+      var audio = document.getElementById("word-audio-player");
+      var toggleBtn = document.getElementById("play-toggle-btn");
+      var playIcon = document.getElementById("play-icon");
+      var slider = document.getElementById("audio-slider");
+      var timeReadout = document.getElementById("audio-time-readout");
+      var statusEl = document.getElementById("word-audio-status");
+      var replayBtn = document.getElementById("replay-audio-btn");
+      if (!audio || !statusEl) return;
+
+      var durationText = "";
+      var isSeeking = false;
+
+      function formatTime(sec) {
+        if (isNaN(sec) || !isFinite(sec) || sec < 0) return "0:00";
+        var mins = Math.floor(sec / 60);
+        var rem = Math.floor(sec % 60);
+        return mins + ":" + (rem < 10 ? "0" : "") + rem;
+      }
+
+      function setSliderVisual(pct) {
+        if (!slider) return;
+        var clamped = Math.min(100, Math.max(0, pct));
+        slider.value = clamped.toFixed(1);
+        slider.style.setProperty("--progress", clamped.toFixed(1) + "%");
+      }
+
+      function updateTimeReadout() {
+        if (!timeReadout) return;
+        var cur = formatTime(audio.currentTime);
+        var dur = (isFinite(audio.duration) && audio.duration > 0) ? formatTime(audio.duration) : "0:00";
+        timeReadout.textContent = cur + " / " + dur;
+      }
+
+      function updateDurationLabel() {
+        if (!isNaN(audio.duration) && isFinite(audio.duration) && audio.duration > 0) {
+          durationText = audio.duration.toFixed(1) + "s";
+          updateTimeReadout();
+          if (audio.paused && audio.currentTime === 0) {
+            statusEl.textContent = "Rakaman sedia dimainkan (" + durationText + ").";
+          }
+        }
+      }
+
+      audio.addEventListener("loadedmetadata", updateDurationLabel);
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", function () {
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && typeof p.catch === "function") p.catch(function () {});
+          } else {
+            audio.pause();
+          }
+        });
+      }
+
+      audio.addEventListener("play", function () {
+        if (banner) banner.classList.add("is-playing");
+        if (playIcon) playIcon.innerHTML = "❚❚";
+        statusEl.textContent = durationText
+          ? "Sedang memainkan sebutan (" + durationText + ")..."
+          : "Sedang memainkan sebutan...";
+      });
+
+      audio.addEventListener("pause", function () {
+        if (banner) banner.classList.remove("is-playing");
+        if (playIcon) playIcon.innerHTML = "▶";
+        if (!audio.ended) {
+          statusEl.textContent = durationText
+            ? "Dijeda — sedia disambung (" + durationText + ")."
+            : "Dijeda — sedia disambung.";
+        }
+      });
+
+      audio.addEventListener("timeupdate", function () {
+        updateTimeReadout();
+        if (!isSeeking && isFinite(audio.duration) && audio.duration > 0) {
+          setSliderVisual((audio.currentTime / audio.duration) * 100);
+        }
+      });
+
+      if (slider) {
+        slider.addEventListener("input", function () {
+          isSeeking = true;
+          var pct = parseFloat(slider.value) || 0;
+          slider.style.setProperty("--progress", pct + "%");
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            var previewTime = (pct / 100) * audio.duration;
+            if (timeReadout) {
+              timeReadout.textContent = formatTime(previewTime) + " / " + formatTime(audio.duration);
+            }
+          }
+        });
+
+        slider.addEventListener("change", function () {
+          var pct = parseFloat(slider.value) || 0;
+          if (isFinite(audio.duration) && audio.duration > 0) {
+            audio.currentTime = (pct / 100) * audio.duration;
+          }
+          isSeeking = false;
+        });
+      }
+
+      audio.addEventListener("ended", function () {
+        if (banner) banner.classList.remove("is-playing");
+        if (playIcon) playIcon.innerHTML = "▶";
+        audio.currentTime = 0;
+        setSliderVisual(0);
+        updateTimeReadout();
+        statusEl.textContent = durationText
+          ? "Selesai dimainkan (" + durationText + ") — tekan main atau Ulang untuk dengar lagi."
+          : "Selesai dimainkan — tekan main atau Ulang untuk dengar lagi.";
+      });
+
+      audio.addEventListener("error", function () {
+        if (banner) banner.classList.remove("is-playing");
+        if (playIcon) playIcon.innerHTML = "▶";
+        setSliderVisual(0);
+        if (toggleBtn) toggleBtn.disabled = true;
+        statusEl.textContent = "Fail .mp3 belum dimuatkan ke folder static/audio/.";
+      }, true);
+
+      function replayAudio() {
+        audio.currentTime = 0;
+        setSliderVisual(0);
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener("click", replayAudio);
+      }
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "r" || e.key === "R") {
+          replayAudio();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

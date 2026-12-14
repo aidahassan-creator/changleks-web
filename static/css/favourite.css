@@ -1,0 +1,278 @@
+
+/* =====================================
+   CHANGLEKS - PERKATAAN KEGEMARAN
+   WEBSITE VERSION
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BACKGROUND WEBSITE */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f6edd9;
+    min-height: 100vh;
+    padding: 25px 35px;
+    color: #17251c;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.20),
+            rgba(0, 0, 0, 0.40)
+        ),
+        url("../images/background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* PANEL UTAMA - TRANSPARENT */
+.favourite-page {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    margin: auto;
+    padding: 25px 45px 60px;
+    background: transparent;
+    position: relative;
+    overflow: visible;
+}
+
+/* HEADER LOGO */
+.favourite-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 5px 8px;
+}
+
+.brand img {
+    width: 150px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* BUTANG KEMBALI */
+.back-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #245943;
+    background: #fff8eb;
+    border: 2px solid #C9A44C;
+    border-radius: 10px;
+    font-size: 28px;
+    font-weight: bold;
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #f3e3c5;
+}
+
+/* TAJUK KEGEMARAN */
+.favourite-title {
+    background: #245943;
+    border: 2px solid #C9A44C;
+    border-radius: 13px;
+    padding: 20px 25px;
+    margin: 10px 5px 30px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+}
+
+.favourite-title h1 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+}
+
+.favourite-title p {
+    font-size: 14px;
+    color: #f5e8ce;
+    line-height: 1.5;
+}
+
+/* GRID KEGEMARAN */
+.favourite-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0 5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* KAD PERKATAAN */
+.favourite-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f8e5ca;
+    border: 1.5px solid #C9A44C;
+    padding: 18px;
+    border-radius: 17px;
+    min-height: 110px;
+    box-shadow: 0 3px 7px rgba(75, 58, 35, 0.08);
+    transition: 0.2s ease;
+}
+
+.favourite-card:hover {
+    background: #f4dfbd;
+    transform: translateY(-3px);
+}
+
+/* GAMBAR PERKATAAN */
+.word-image {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff8eb;
+    border: 2px solid #C9A44C;
+    border-radius: 50%;
+    font-size: 30px;
+    overflow: hidden;
+}
+
+.word-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* MAKLUMAT PERKATAAN */
+.word-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.word-info h3 {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #245943;
+    margin-bottom: 5px;
+}
+
+.word-info p {
+    font-size: 14px;
+    color: #71685e;
+    line-height: 1.5;
+}
+
+/* IKON HATI */
+.heart-btn {
+    border: none;
+    background: transparent;
+    color: #e53945;
+    font-size: 29px;
+    cursor: pointer;
+    padding: 5px;
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.heart-btn:hover {
+    color: #b91f2b;
+    transform: scale(1.15);
+}
+
+/* MESEJ SENARAI KOSONG */
+.empty-favourite {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    color: #71685e;
+    font-size: 16px;
+    background: #f8e5ca;
+    border: 1.5px solid #C9A44C;
+    border-radius: 15px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    body {
+        padding: 20px;
+    }
+
+    .favourite-page {
+        padding: 20px 20px 50px;
+    }
+
+    .favourite-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TELEFON */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .favourite-page {
+        padding: 15px 12px 40px;
+        min-height: 100vh;
+    }
+
+    .favourite-header {
+        margin-bottom: 20px;
+    }
+
+    .brand img {
+        width: 125px;
+        height: 65px;
+    }
+
+    .favourite-title {
+        padding: 15px;
+        margin-bottom: 22px;
+    }
+
+    .favourite-title h1 {
+        font-size: 21px;
+    }
+
+    .favourite-title p {
+        font-size: 12px;
+    }
+
+    .favourite-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .favourite-card {
+        padding: 13px;
+        min-height: 85px;
+    }
+
+    .word-image {
+        width: 52px;
+        height: 52px;
+        font-size: 27px;
+    }
+
+    .word-info h3 {
+        font-size: 17px;
+    }
+
+    .word-info p {
+        font-size: 13px;
+    }
+}

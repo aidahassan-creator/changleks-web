@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Panduan Pengguna - Changleks</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/guide.css') }}">
+</head>
+
+<body>
+
+<main class="guide-page">
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <a href="{{ url_for('dashboard') }}"
+           class="back-arrow"
+           aria-label="Kembali ke Dashboard">
+            ←
+        </a>
+
+        <div class="header-brand">
+            <h2>CHANGLEKS</h2>
+            <p>KAMUS LOGHAT CHANGLUN</p>
+        </div>
+
+        <span class="header-label">PANDUAN PENGGUNA</span>
+
+    </header>
+
+
+    <!-- HERO SECTION TANPA LOGO -->
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                CHANGLEKS · PANDUAN PENGGUNA
+            </span>
+
+            <h1>
+                Kenali Keunikan
+                <span>Dialek Changlun.</span>
+            </h1>
+
+            <p>
+                Terokai perkataan tempatan, fahami maksudnya dan
+                hayati keunikan loghat serta warisan masyarakat
+                Changlun melalui kamus digital Changleks.
+            </p>
+
+            <a href="#langkah" class="explore-btn">
+                Terokai Panduan
+                <span>↓</span>
+            </a>
+
+            <div class="hero-caption">
+                <span></span>
+                5 LANGKAH MUDAH UNTUK MENGGUNAKAN CHANGLEKS
+                <span></span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIMA LANGKAH PANDUAN -->
+    <section class="steps-section" id="langkah">
+
+        <div class="section-heading">
+            <span>LANGKAH DEMI LANGKAH</span>
+
+            <h2>Bagaimana Menggunakan Changleks?</h2>
+
+            <p>Ikuti lima langkah mudah untuk mula meneroka.</p>
+        </div>
+
+
+        <div class="steps-list">
+
+            <!-- LANGKAH 1 -->
+            <article class="step-card">
+
+                <div class="step-number">01</div>
+
+                <div class="step-content">
+                    <span>LANGKAH PERTAMA</span>
+
+                    <h3>Cari Perkataan</h3>
+
+                    <p>
+                        Taip perkataan dialek Changlun dalam ruangan
+                        carian dan tekan ikon carian.
+                    </p>
+                </div>
+
+                <div class="step-icon">⌕</div>
+
+            </article>
+
+
+            <!-- LANGKAH 2 -->
+            <article class="step-card">
+
+                <div class="step-number">02</div>
+
+                <div class="step-content">
+                    <span>LANGKAH KEDUA</span>
+
+                    <h3>Pilih Perkataan</h3>
+
+                    <p>
+                        Tekan pada perkataan yang dipaparkan dalam
+                        hasil carian untuk melihat maknanya.
+                    </p>
+                </div>
+
+                <div class="step-icon">↗</div>
+
+            </article>
+
+
+            <!-- LANGKAH 3 -->
+            <article class="step-card">
+
+                <div class="step-number">03</div>
+
+                <div class="step-content">
+                    <span>LANGKAH KETIGA</span>
+
+                    <h3>Lihat Makna dan Maklumat</h3>
+
+                    <p>Setiap perkataan memaparkan:</p>
+
+                    <ul>
+                        <li>Satu atau lebih makna (mengikut perkataan)</li>
+                        <li>Contoh ayat</li>
+                        <li>Padanan bahasa Melayu standard</li>
+                    </ul>
+                </div>
+
+                <div class="step-icon">✧</div>
+
+            </article>
+
+
+            <!-- LANGKAH 4 -->
+            <article class="step-card">
+
+                <div class="step-number">04</div>
+
+                <div class="step-content">
+                    <span>LANGKAH KEEMPAT</span>
+
+                    <h3>Dengar Sebutan</h3>
+
+                    <p>
+                        Tekan ikon pembesar suara untuk mendengar
+                        sebutan perkataan dalam dialek Changlun.
+                    </p>
+                </div>
+
+                <div class="step-icon">♫</div>
+
+            </article>
+
+
+            <!-- LANGKAH 5 -->
+            <article class="step-card">
+
+                <div class="step-number">05</div>
+
+                <div class="step-content">
+                    <span>LANGKAH KELIMA</span>
+
+                    <h3>Lihat Gambar</h3>
+
+                    <p>
+                        Gambar berkaitan membantu anda memahami
+                        makna perkataan dengan lebih jelas.
+                    </p>
+                </div>
+
+                <div class="step-icon">▧</div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- PENUTUP -->
+    <section class="guide-cta">
+
+        <span>JOM TEROKAI WARISAN LOGHAT KITA</span>
+
+        <h2>Setiap perkataan mempunyai cerita.</h2>
+
+        <p>
+            Mulakan pencarian anda dan kenali keunikan
+            dialek Changlun bersama Changleks.
+        </p>
+
+        <a href="{{ url_for('search_word') }}" class="start-btn">
+            Mula Mencari Kata
+            <span>→</span>
+        </a>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

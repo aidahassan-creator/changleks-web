@@ -1,0 +1,377 @@
+/* =========================================
+   CHANGLEKS - FULL SCREEN COVER PAGE
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   FULL SCREEN COVER
+   ========================================= */
+.cover-page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+}
+
+/* =========================================
+   CONTENT LAYOUT
+   ========================================= */
+.cover-content {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 5% 30px;
+}
+
+/* =========================================
+   LOGO
+   ========================================= */
+.brand-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.brand-logo {
+    width: 220px;
+    max-width: 90%;
+    height: auto;
+    object-fit: contain;
+}
+
+.brand-subtitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: #242424;
+    margin-top: 5px;
+}
+
+/* =========================================
+   TAGLINE
+   ========================================= */
+.tagline {
+    margin-top: 25px;
+    text-align: center;
+
+    color: #355847;
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================
+   WORD COMPARISON
+   ========================================= */
+.word-comparison {
+    width: 100%;
+    max-width: 760px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    margin-top: 45px;
+}
+
+.word-card {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px 15px;
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.word-card span {
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.word-card strong {
+    font-size: 18px;
+}
+
+/* Changlun word */
+.changlun-word {
+    background-color: #2d684f;
+    color: #ffffff;
+
+    transform: rotate(-5deg);
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Standard Malay word */
+.standard-word {
+    background-color: rgba(239, 239, 210, 0.94);
+    color: #355847;
+}
+
+/* Arrow */
+.comparison-arrow {
+    font-size: 28px;
+    color: #355847;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+   ========================================= */
+.explore-section {
+    width: 100%;
+    max-width: 500px;
+
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.explore-button {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    padding: 18px 30px;
+    border-radius: 50px;
+
+    background-color: #286349;
+    color: white;
+
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.explore-button:hover {
+    background-color: #1e503d;
+    transform: translateY(-2px);
+}
+
+.button-arrow {
+    position: absolute;
+    right: 30px;
+
+    font-size: 28px;
+    font-weight: normal;
+}
+
+/* =========================================
+   PAGE INDICATORS
+   ========================================= */
+.page-indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.indicator.active {
+    width: 9px;
+    height: 9px;
+
+    background-color: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+   ========================================= */
+@media (max-width: 768px) {
+
+    .cover-content {
+        padding: 40px 6% 25px;
+    }
+
+    .brand-logo {
+        width: 190px;
+    }
+
+    .tagline {
+        font-size: 17px;
+        margin-top: 25px;
+    }
+
+    .word-comparison {
+        margin-top: 40px;
+        gap: 8px;
+    }
+
+    .word-card {
+        padding: 14px 8px;
+    }
+
+    .word-card span {
+        font-size: 10px;
+    }
+
+    .word-card strong {
+        font-size: 15px;
+    }
+
+    .comparison-arrow {
+        font-size: 22px;
+    }
+
+    .explore-section {
+        max-width: 400px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+   ========================================= */
+@media (max-width: 480px) {
+
+    .cover-content {
+        padding: 35px 22px 25px;
+    }
+
+    .brand-logo {
+        width: 170px;
+    }
+
+    .tagline {
+        font-size: 16px;
+    }
+
+    .word-comparison {
+        margin-top: 35px;
+    }
+
+    .explore-button {
+        padding: 16px 25px;
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   SMALL SCREEN HEIGHT
+   ========================================= */
+@media (max-height: 700px) {
+
+    .cover-content {
+        padding-top: 25px;
+    }
+
+    .brand-logo {
+        width: 150px;
+    }
+
+    .tagline {
+        margin-top: 20px;
+    }
+
+    .word-comparison {
+        margin-top: 30px;
+    }
+
+    .explore-section {
+        padding-top: 20px;
+    }
+}
+
+/* =========================================
+   SYSTEM MESSAGE
+   ========================================= */
+.system-message {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 90%;
+    max-width: 500px;
+
+    padding: 15px 20px;
+
+    background-color: #e8f3e9;
+    color: #285b46;
+
+    border: 1px solid #b8d8be;
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+    z-index: 9999;
+}
+
+/* =========================================
+   BUTANG LOG KELUAR
+========================================= */
+.logout-container {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.logout-button {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: #176b57;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.logout-button:hover {
+    background-color: #0e4f40;
+    transform: translateY(-2px);
+}

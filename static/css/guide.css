@@ -1,0 +1,595 @@
+
+/* =====================================
+   CHANGLEKS - PANDUAN PENGGUNA
+   DESIGN BAHARU
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #173c2d;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(20, 49, 34, 0.25),
+            rgba(20, 49, 34, 0.35)
+        ),
+        url("../images/background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* =====================================
+   HALAMAN UTAMA
+===================================== */
+
+.guide-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px 30px 40px;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.top-header {
+    min-height: 62px;
+
+    display: grid;
+    grid-template-columns: 50px 1fr 180px;
+    align-items: center;
+
+    padding: 8px 15px;
+
+    background: #245943;
+    border: 1.5px solid #C9A44C;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 14px rgba(0,0,0,0.15);
+}
+
+.back-arrow {
+    width: 37px;
+    height: 37px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff5e4;
+    border: 1.5px solid #C9A44C;
+    border-radius: 9px;
+
+    color: #245943;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.back-arrow:hover {
+    background: #ead8b5;
+    transform: translateX(-3px);
+}
+
+.header-brand {
+    text-align: center;
+}
+
+.header-brand h2 {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.header-brand p {
+    color: #f4d991;
+    font-size: 7px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.header-label {
+    text-align: right;
+    color: #f4d991;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero-section {
+    width: 100%;
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 55px 25px 45px;
+    text-align: center;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 16px;
+
+    color: #ffe2a0;
+    background: rgba(36, 89, 67, 0.75);
+    border: 1px solid #C9A44C;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    max-width: 750px;
+    margin: 0 auto 18px;
+
+    color: #fff9ed;
+    font-size: clamp(34px, 5vw, 53px);
+    font-weight: 800;
+    line-height: 1.18;
+
+    text-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+.hero-content h1 span {
+    display: block;
+    color: #ffe0a0;
+}
+
+.hero-content p {
+    max-width: 610px;
+    margin: 0 auto 25px;
+
+    color: white;
+    font-size: 14px;
+    line-height: 1.9;
+
+    text-shadow: 0 1px 5px rgba(0,0,0,0.25);
+}
+
+
+/* BUTANG TEROKAI */
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    padding: 14px 24px;
+
+    background: #fff3dd;
+    border: 2px solid #C9A44C;
+    border-radius: 10px;
+
+    color: #245943;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    transition: 0.25s ease;
+}
+
+.explore-btn:hover {
+    background: #245943;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.explore-btn span {
+    font-size: 19px;
+}
+
+
+/* TEKS KECIL HERO */
+
+.hero-caption {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    margin-top: 27px;
+
+    color: #fff3d5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hero-caption span {
+    width: 25px;
+    height: 2px;
+    background: #d9b65e;
+}
+
+
+/* =====================================
+   BAHAGIAN LANGKAH
+===================================== */
+
+.steps-section {
+    max-width: 780px;
+    margin: 5px auto 0;
+
+    padding: 30px 45px 35px;
+
+    background: rgba(255, 246, 230, 0.97);
+    border: 1.5px solid #C9A44C;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.13);
+}
+
+
+/* TAJUK LANGKAH */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading span {
+    color: #b18431;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin: 8px 0;
+
+    color: #245943;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: #817668;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   SENARAI LANGKAH
+===================================== */
+
+.steps-list {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.steps-list::before {
+    content: "";
+
+    position: absolute;
+    top: 25px;
+    bottom: 25px;
+    left: 18px;
+
+    width: 2px;
+    background: #d7b45e;
+}
+
+
+/* KAD LANGKAH */
+
+.step-card {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+
+    min-height: 76px;
+    padding: 13px 15px;
+
+    background: #fffaf1;
+    border: 1px solid #e5c77e;
+    border-radius: 13px;
+
+    transition: 0.25s;
+}
+
+.step-card:hover {
+    background: #fff1d8;
+    border-color: #C9A44C;
+    transform: translateX(4px);
+}
+
+
+/* NOMBOR LANGKAH */
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #245943;
+    border: 2px solid #C9A44C;
+    border-radius: 50%;
+
+    color: #f8e5aa;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* TEKS LANGKAH */
+
+.step-content {
+    flex: 1;
+    padding-top: 2px;
+}
+
+.step-content > span {
+    display: block;
+    margin-bottom: 3px;
+
+    color: #b18431;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.step-content h3 {
+    margin-bottom: 5px;
+
+    color: #245943;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.step-content p {
+    color: #71685e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.step-content ul {
+    padding-left: 17px;
+    margin-top: 5px;
+
+    color: #71685e;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+
+/* IKON LANGKAH */
+
+.step-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4f0df;
+    border: 1px solid #dfc27c;
+    border-radius: 9px;
+
+    color: #245943;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* =====================================
+   BAHAGIAN PENUTUP
+===================================== */
+
+.guide-cta {
+    max-width: 780px;
+    margin: 18px auto 0;
+    padding: 27px 20px;
+
+    text-align: center;
+
+    background: #245943;
+    border: 1.5px solid #C9A44C;
+    border-radius: 15px;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.13);
+}
+
+.guide-cta > span {
+    color: #f4d991;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.guide-cta h2 {
+    margin: 10px 0;
+
+    color: white;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.guide-cta p {
+    margin-bottom: 17px;
+
+    color: #f5e8ce;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* BUTANG MULA CARI */
+
+.start-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 11px 20px;
+
+    background: #fff3dd;
+    border: 1.5px solid #C9A44C;
+    border-radius: 8px;
+
+    color: #245943;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+
+    transition: 0.2s;
+}
+
+.start-btn:hover {
+    background: #e9d5ad;
+    transform: translateY(-2px);
+}
+
+.start-btn span {
+    font-size: 16px;
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 700px) {
+
+    .guide-page {
+        padding: 12px 16px 30px;
+    }
+
+    .steps-section {
+        padding: 25px 20px;
+    }
+
+}
+
+
+/* =====================================
+   TELEFON
+===================================== */
+
+@media (max-width: 500px) {
+
+    .guide-page {
+        padding: 10px 12px 25px;
+    }
+
+    .top-header {
+        grid-template-columns: 40px 1fr 95px;
+        padding: 7px 9px;
+    }
+
+    .header-label {
+        font-size: 7px;
+    }
+
+    .header-brand h2 {
+        font-size: 11px;
+    }
+
+    .hero-section {
+        min-height: 320px;
+        padding: 45px 12px 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 12px;
+    }
+
+    .hero-caption {
+        font-size: 8px;
+        letter-spacing: 1px;
+        line-height: 1.6;
+    }
+
+    .steps-section {
+        padding: 23px 13px;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .step-card {
+        gap: 10px;
+        padding: 12px 10px;
+    }
+
+    .step-content h3 {
+        font-size: 13px;
+    }
+
+    .step-content p {
+        font-size: 10px;
+    }
+
+    .step-icon {
+        width: 27px;
+        height: 27px;
+        min-width: 27px;
+        font-size: 15px;
+    }
+
+    .guide-cta {
+        padding: 24px 13px;
+    }
+
+    .guide-cta h2 {
+        font-size: 18px;
+    }
+
+}

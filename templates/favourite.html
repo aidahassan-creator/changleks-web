@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perkataan Kegemaran - Changleks</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/favourite.css') }}">
+</head>
+
+<body>
+
+<main class="favourite-page">
+
+    <!-- HEADER -->
+    <header class="favourite-header">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Logo Changleks">
+        </div>
+
+        <a href="{{ url_for('dashboard') }}" class="back-btn">
+    ←
+</a>
+    </header>
+
+    <!-- TAJUK -->
+    <section class="favourite-title">
+        <h1>Perkataan Kegemaran</h1>
+        <p>Senarai perkataan yang telah disimpan</p>
+    </section>
+
+    <!-- SENARAI KEGEMARAN -->
+<section class="favourite-list">
+
+    {% if favourite_words %}
+
+        {% for item in favourite_words %}
+
+        <article class="favourite-card">
+
+            <div class="word-image">
+                {% if item.image_path %}
+                    <img src="{{ url_for('static', filename=item.image_path) }}"
+                         alt="{{ item.word }}">
+                {% else %}
+                    📖
+                {% endif %}
+            </div>
+
+            <div class="word-info">
+                <h3>{{ item.word }}</h3>
+                <p>{{ item.meaning_1 }}</p>
+            </div>
+
+            <form action="{{ url_for('remove_favourite', word_id=item.word_id) }}"
+      method="POST">
+
+    <button class="heart-btn" type="submit"
+            title="Buang daripada Kegemaran">
+        ♥
+    </button>
+
+</form>
+
+        </article>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="empty-favourite">
+            Belum ada perkataan kegemaran.
+        </p>
+
+    {% endif %}
+
+</section>
+
+</main>
+
+</body>
+</html>

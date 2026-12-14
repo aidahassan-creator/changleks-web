@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasil Carian - Changleks</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #16261f;
+      background-color: #f6edd9 !important;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(246, 237, 217, 0.88) 0%,
+          rgba(246, 237, 217, 0.72) 18%,
+          rgba(235, 221, 192, 0.80) 100%
+        ),
+        url("{{ url_for('static', filename='images/bg-changleks.jpg') }}") !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+    }
+    .page-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 18px 60px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #143628 0%, #235741 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      border-radius: 22px;
+      padding: 16px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(18, 45, 33, 0.22);
+    }
+    .brand-main {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #ffffff !important;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #f7df9c !important;
+      margin-top: 2px;
+    }
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background-color: rgba(255, 251, 242, 0.16) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(247, 223, 156, 0.65);
+      text-decoration: none !important;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+    .nav-btn:hover {
+      background-color: #f7df9c !important;
+      color: #143628 !important;
+    }
+    .main-card {
+      background-color: rgba(255, 251, 242, 0.94) !important;
+      backdrop-filter: blur(6px);
+      border: 1.5px solid #dcc79c !important;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(20, 54, 40, 0.16);
+    }
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .input-box {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #ffffff !important;
+      border: 2px solid #c7ae7e !important;
+      border-radius: 16px;
+      padding: 0 16px;
+    }
+    .input-box input {
+      width: 100%;
+      border: none !important;
+      outline: none !important;
+      padding: 13px 6px;
+      font-size: 1rem;
+      background: transparent !important;
+      color: #16261f !important;
+    }
+    .search-btn {
+      background: linear-gradient(135deg, #1b4b38 0%, #102e22 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      border-radius: 16px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .all-words-box {
+      background-color: #f3e6cb;
+      border: 1.5px solid #d8be8b;
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .all-words-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #143628;
+      margin: 0 0 12px;
+    }
+    .words-grid-16 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .word-pill-card {
+      background-color: #ffffff;
+      border: 1.5px solid #c8b082;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-decoration: none !important;
+      color: #143628 !important;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(20, 54, 40, 0.08);
+      transition: all 0.18s ease;
+    }
+    .word-pill-card:hover {
+      background-color: #1b4b38 !important;
+      color: #ffffff !important;
+      border-color: #d4a838;
+      transform: translateY(-2px);
+    }
+    .word-pill-card.is-matched {
+      background-color: #1b4b38 !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      box-shadow: 0 6px 14px rgba(27, 75, 56, 0.25);
+    }
+    .word-num-tag {
+      font-size: 0.74rem;
+      opacity: 0.8;
+    }
+    .matched-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background-color: #f7df9c;
+      color: #143628;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .result-cards-grid {
+      display: grid;
+      gap: 18px;
+    }
+    .result-elevated-card {
+      background: linear-gradient(145deg, #1b4b38 0%, #102e22 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid #d4a838 !important;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 28px rgba(16, 46, 34, 0.22);
+    }
+    .result-word-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff !important;
+    }
+    .result-meta {
+      font-size: 0.88rem;
+      color: #f7df9c !important;
+      margin-bottom: 16px;
+    }
+    .two-meanings-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .meaning-box-light {
+      background-color: #fffbf2 !important;
+      color: #16261f !important;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+    .meaning-code {
+      display: inline-block;
+      background-color: #1b4b38;
+      color: #f7df9c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .meaning-text-bold {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #143628;
+    }
+    .full-detail-btn {
+      display: inline-block;
+      background-color: #f7df9c !important;
+      color: #143628 !important;
+      text-decoration: none !important;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid #d4a838;
+    }
+    .full-detail-btn:hover {
+      background-color: #e5c366 !important;
+    }
+    .not-found-box {
+      background-color: #fff1f2;
+      border: 1.5px solid #fda4af;
+      color: #9f1239;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    @media (max-width: 860px) {
+      .words-grid-16 { grid-template-columns: repeat(2, 1fr); }
+      .two-meanings-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div>
+        <div class="brand-main">Hasil Carian & Senarai Kamus</div>
+        <div class="brand-sub">Warisan Loghat Utara • Changleks</div>
+      </div>
+      <div class="nav-group">
+        <a href="{{ url_for('dashboard') }}" class="nav-btn">← Halaman Utama</a>
+        <a href="{{ url_for('logout') }}" class="nav-btn">Log Keluar</a>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <form action="{{ url_for('search_word') }}" method="GET" class="search-row">
+        <div class="input-box">
+          <span>🔍</span>
+          <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            placeholder="Taip perkataan untuk dicari..."
+            required
+          />
+        </div>
+        <button type="submit" class="search-btn">Cari</button>
+      </form>
+
+      {% set q_lower = (query or '')|lower|trim %}
+      {% if all_words %}
+        <section class="all-words-box">
+          <div class="all-words-title">Senarai 16 Perkataan Kamus Changleks (Klik terus untuk lihat makna penuh):</div>
+          <div class="words-grid-16">
+            {% for w in all_words %}
+              {% set is_match = (q_lower and (w.word|lower == q_lower or q_lower in (w.word|lower))) %}
+              <a
+                href="{{ url_for('word_detail', word_id=w.word_id) }}"
+                class="word-pill-card {% if is_match %}is-matched{% endif %}"
+              >
+                <span>{{ w.word }}</span>
+                {% if is_match %}
+                  <span class="matched-badge">Padan</span>
+                {% else %}
+                  <span class="word-num-tag">#{{ loop.index }}</span>
+                {% endif %}
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% if query %}
+        {% if results %}
+          <p style="font-weight: 700; color: #143628;">Hasil carian bagi: “{{ query }}”</p>
+          <div class="result-cards-grid">
+            {% for item in results %}
+              <article class="result-elevated-card">
+                <h2 class="result-word-heading">{{ item.word }}</h2>
+                <div class="result-meta">Dialek Changlun • Mempunyai 2 Makna</div>
+
+                <div class="two-meanings-row">
+                  <div class="meaning-box-light">
+                    <span class="meaning-code">MAKNA 01</span>
+                    <div class="meaning-text-bold">{{ item.meaning_1 or 'Maksud belum diisi' }}</div>
+                  </div>
+                  <div class="meaning-box-light">
+                    <span class="meaning-code">MAKNA 02</span>
+                    <div class="meaning-text-bold">{{ item.meaning_2 or 'Maksud belum diisi' }}</div>
+                  </div>
+                </div>
+
+                <a href="{{ url_for('word_detail', word_id=item.word_id) }}" class="full-detail-btn">
+                  Lihat Makna Penuh →
+                </a>
+              </article>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="not-found-box">
+            <h3 style="margin-top: 0;">Perkataan Tidak Dijumpai</h3>
+            <p style="margin-bottom: 0;">Maaf, perkataan “<strong>{{ query }}</strong>” tiada dalam kamus. Sila pilih salah satu daripada 16 perkataan di atas.</p>
+          </div>
+        {% endif %}
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

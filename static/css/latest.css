@@ -1,0 +1,465 @@
+
+/* =====================================
+   CHANGLEKS - SEJARAH PERKATAAN WEBSITE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #245943;
+    --dark-green: #173f2e;
+    --gold: #C9A44C;
+    --cream: #fff3e1;
+    --white: #fffaf2;
+    --text: #263b30;
+    --muted: #81796e;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 35px 45px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+
+    background:
+        linear-gradient(
+            rgba(20, 45, 31, 0.25),
+            rgba(20, 45, 31, 0.40)
+        ),
+        url("../images/background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* KANDUNGAN UTAMA */
+
+.latest-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+    position: relative;
+}
+
+/* HEADER */
+
+.latest-header {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+
+    padding: 14px 65px;
+    margin-bottom: 20px;
+
+    background: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.17);
+}
+
+.header-title h1 {
+    color: white;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.header-title p {
+    margin-top: 4px;
+    color: #f2dca5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* BUTANG KEMBALI */
+
+.back-home {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    color: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.back-home:hover {
+    background: #f4e4c4;
+}
+
+.header-decoration {
+    position: absolute;
+    right: 22px;
+    color: var(--gold);
+    font-size: 28px;
+}
+
+/* PENGENALAN */
+
+.latest-intro {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 19px 24px;
+    margin-bottom: 25px;
+
+    background: rgba(255,243,225,0.96);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.intro-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    font-size: 23px;
+}
+
+.latest-intro h2 {
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.latest-intro p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BAHAGIAN SENARAI */
+
+.latest-section {
+    padding: 22px;
+    background: rgba(255,247,234,0.94);
+    border: 1.5px solid var(--gold);
+    border-radius: 16px;
+
+    box-shadow: 0 4px 13px rgba(0,0,0,0.13);
+}
+
+/* TAJUK SENARAI */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #dfc991;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.history-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    font-size: 21px;
+}
+
+/* GRID PERKATAAN */
+
+.latest-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+/* KAD PERKATAAN */
+
+.latest-item {
+    min-width: 0;
+    min-height: 125px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px;
+
+    background: #f8e8ce;
+    border: 1.5px solid var(--gold);
+    border-radius: 14px;
+
+    color: var(--text);
+    text-decoration: none;
+
+    box-shadow: 0 3px 9px rgba(75,58,35,0.08);
+    transition: 0.25s ease;
+}
+
+.latest-item:hover {
+    background: #f3dfbd;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 15px rgba(0,0,0,0.12);
+}
+
+/* GAMBAR */
+
+.word-image {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+
+    overflow: hidden;
+    font-size: 29px;
+}
+
+.word-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* MAKLUMAT PERKATAAN */
+
+.word-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.word-label {
+    display: inline-block;
+    margin-bottom: 6px;
+
+    color: #9b7834;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.word-info h3 {
+    color: var(--green);
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.word-info p {
+    color: #71685e;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ANAK PANAH */
+
+.view-arrow {
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 30px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.latest-item:hover .view-arrow {
+    color: #a27b28;
+    transform: translateX(4px);
+}
+
+/* TIADA SEJARAH */
+
+.empty-message {
+    padding: 45px 20px;
+    text-align: center;
+    background: #f8e8ce;
+    border: 1px dashed var(--gold);
+    border-radius: 14px;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.empty-message h3 {
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.empty-message p {
+    max-width: 450px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* BUTANG CARIAN */
+
+.search-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 22px;
+    padding: 13px 25px;
+
+    background: var(--green);
+    border: 2px solid var(--gold);
+    border-radius: 11px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.search-button:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    body {
+        padding: 18px;
+    }
+
+    .latest-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* TELEFON */
+
+@media (max-width: 550px) {
+    body {
+        padding: 10px;
+        background-attachment: scroll;
+    }
+
+    .latest-header {
+        min-height: 72px;
+        padding: 10px 45px;
+    }
+
+    .header-title h1 {
+        font-size: 19px;
+    }
+
+    .header-title p {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .header-decoration {
+        display: none;
+    }
+
+    .latest-intro {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .latest-intro h2 {
+        font-size: 14px;
+    }
+
+    .latest-intro p {
+        font-size: 11px;
+    }
+
+    .latest-section {
+        padding: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .latest-list {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .latest-item {
+        min-height: 100px;
+        padding: 12px;
+        gap: 11px;
+    }
+
+    .word-image {
+        width: 62px;
+        height: 62px;
+    }
+
+    .word-info h3 {
+        font-size: 15px;
+    }
+
+    .word-info p {
+        font-size: 11px;
+    }
+}

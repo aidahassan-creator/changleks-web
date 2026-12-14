@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Halaman Keluar | Changleks</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/logout.css') }}">
+</head>
+
+<body>
+
+    <div class="logout-page">
+
+        <div class="logout-card">
+
+            <img src="{{ url_for('static', filename='images/logo.png') }}"
+                 alt="Logo Changleks"
+                 class="logo">
+
+            <h2>Kamus Loghat Changlun</h2>
+
+            <p>
+                Setiap kata menyimpan cerita,
+                setiap makna menghidupkan warisan.
+                Terima kasih kerana menjadi sebahagian daripadanya.
+            </p>
+
+            <a href="{{ url_for('index') }}" class="back-button">
+                <span class="home-icon">⌂</span>
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

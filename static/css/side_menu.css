@@ -1,0 +1,227 @@
+
+/* =====================================
+   CHANGLEKS SIDE MENU - ANNUR
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Butang buka menu */
+.menu-toggle {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 1000;
+    width: 46px;
+    height: 46px;
+    border: 2px solid #d4a838;
+    border-radius: 12px;
+    background: #1f4d3a;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Lapisan gelap belakang menu */
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.menu-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Panel side menu */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    max-width: 85%;
+    height: 100vh;
+    background:
+        linear-gradient(
+            rgba(255, 240, 220, 0.65),
+            rgba(255, 240, 220, 0.65)
+        ),
+        url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+    overflow-y: auto;
+}
+
+/* Buka Side Menu */
+.side-menu.open {
+    transform: translateX(0);
+}
+
+
+/* HEADER MENU - BACKGROUND WARISAN CHANGLEKS */
+.side-menu-header {
+    min-height: 215px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 245, 225, 0.12),
+            rgba(255, 245, 225, 0.12)
+        ),
+        url("../images/sidemenuheader.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 0 0 20px 20px;
+    border-bottom: 3px solid #C9A44C;
+}
+
+
+/* Butang tutup */
+.close-menu {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #143628;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Logo */
+.menu-logo {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.book-icon {
+    width: 130px;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.menu-logo h2 {
+    color: #1f4d3a;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.menu-logo p {
+    color: #17251c;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* Senarai menu */
+.side-menu-links {
+    padding: 16px 14px;
+    flex: 1;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #789485;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    transition: 0.2s ease;
+}
+
+.side-link:hover {
+    background: #dce9df;
+    color: #1f4d3a;
+}
+
+.side-link.active {
+    background: #789485;
+    color: white;
+}
+
+/* Ikon bulat */
+.side-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fffcf5;
+    border-radius: 50%;
+    border: 2px solid #e4d9c5;
+    font-size: 23px;
+}
+
+.side-link.active .side-icon {
+    background: #b9cfc1;
+    color: white;
+    border-color: #b9cfc1;
+}
+
+/* Footer */
+.side-menu-footer {
+    background: #245943;
+    color: white;
+    text-align: center;
+    padding: 15px 10px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-top: auto;
+}
+
+/* Paparan telefon */
+@media (max-width: 600px) {
+    .side-menu {
+        width: 300px;
+    }
+}
+
+
+/* LOGO DAN TULISAN HEADER */
+.menu-logo {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.menu-logo p {
+    color: #17251c;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+
+/* ANAK PANAH KEMBALI */
+.close-menu {
+    z-index: 2;
+    color: #245943;
+}
